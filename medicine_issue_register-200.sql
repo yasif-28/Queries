@@ -13,7 +13,9 @@
 
 
 select
-	--	mmu.mmu_id,
+		mmu.mmu_id,
+	mmu.mmu_name ,
+	prescription_dt.prescription_dt_id ,
 	vendor.mmu_vendor_name,
 	district.district_name,
 	city.city_name,
@@ -62,34 +64,12 @@ left join mas_mmu_vendor vendor on
 left join mas_district district on
 	district.district_id = mmu.district_id
 left join mas_city city on
-	city.city_id = mmu.city_id
+	city.city_id = mmu.city_id 
 where
 	--		prescription_hd.mmu_id = 1
 	--	and
-	store_t.issue_date = '2023-01-01'
-group by
-	vendor.mmu_vendor_name,
-	district.district_name,
-	city.city_name,
-	patient.patient_id,
-	patient.patient_name,
-	patient.uhid_no,
-	patient.mobile_number,
-	visit.visit_date,
-	store_t.issue_date,
-	mas_store.pvms_no,
-	mas_store.nomenclature ,
-	frequency.frequency_name,
-	prescription_dt.total, 
-	prescription_dt.qty_issued,
-	prescription_dt.dosage,
-	prescription_dt.no_of_days,
-	store_t.batch_no,
-	item_class.item_class_name,
-	store_t.expiry_date ,
-	usr2.user_name ,  
-	usr.user_name 
-
+	store_t.issue_date = '2026-02-01'  
+order by mmu.mmu_name ; 
 
 
 
